@@ -7,23 +7,14 @@
 #include <arpa/inet.h>
 #include <netdb.h>
 
-#include <orbis/LncUtil.h>
-#include <orbis/Net.h>
-#include <orbis/SystemService.h>
-#include <orbis/UserService.h>
-
 #define API_HOST "rippermods.ir"
 #define API_PATH "/verify"
 #define API_PORT 80
-#define GAME_TITLE_ID "CUSA00419"
 #define CODE_LEN 8
 
-// خواندن MAC از فایل sysfs
 int get_mac_address(char *mac_out) {
     FILE *fp = fopen("/sys/class/net/eth0/address", "r");
-    if (!fp) {
-        fp = fopen("/sys/class/net/wlan0/address", "r");
-    }
+    if (!fp) fp = fopen("/sys/class/net/wlan0/address", "r");
     if (!fp) return -1;
 
     char buf[32] = {0};
@@ -32,15 +23,12 @@ int get_mac_address(char *mac_out) {
 
     int j = 0;
     for (int i = 0; buf[i] && j < 12; i++) {
-        if (buf[i] != ':' && buf[i] != '\n' && buf[i] != '\r') {
-            mac_out[j++] = buf[i];
-        }
+        if (buf[i] != ':' && buf[i] != '\n' && buf[i] != '\r') mac_out[j++] = buf[i];
     }
     mac_out[j] = '\0';
     return (j == 12) ? 0 : -1;
 }
 
-// ارسال HTTP POST ساده
 int http_post(const char *host, int port, const char *path, const char *json_body, char *response, int resp_size) {
     struct hostent *server = gethostbyname(host);
     if (!server) return -1;
@@ -123,13 +111,7 @@ int main(int argc, char *argv[]) {
     }
 
     if (strstr(response, "\"ok\":true") != NULL || strstr(response, "\"ok\": true") != NULL) {
-        show_message("SUCCESS! Launching GTA V...");
-        sleep(2);
-
-        // اجرای بازی
-        // sceLncUtilLaunchApp(GAME_TITLE_ID, NULL, 0);
-
-        show_message("GAME LAUNCHED (placeholder)");
+        show_message("SUCCESS! Code verified.");
         sleep(5);
     } else {
         show_message("ERROR: Invalid code or wrong device");
