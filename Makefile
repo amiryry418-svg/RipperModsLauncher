@@ -12,10 +12,10 @@ OBJS = main.o
 all: eboot.bin
 
 main.o: main.c
-	clang --target=x86_64-sie-ps4 $(COMMONFLAGS) $(INCLUDES) -c main.c -o main.o
+	$(HOME)/llvm18/bin/clang --target=x86_64-sie-ps4 $(COMMONFLAGS) $(INCLUDES) -c main.c -o main.o
 
 eboot.bin: $(OBJS)
-	clang --target=x86_64-sie-ps4 $(COMMONFLAGS) $(OBJS) $(LIBS) -o eboot.elf
+	$(HOME)/llvm18/bin/clang --target=x86_64-sie-ps4 $(COMMONFLAGS) $(OBJS) $(LIBS) -o eboot.elf
 	$(TOOLCHAIN)/bin/linux/create-fself -in=eboot.elf -out=eboot.bin --paid 0x3800000000000011
 	$(TOOLCHAIN)/bin/linux/create-fself -in=eboot.elf -out=eboot.oelf --paid 0x3800000000000011
 
