@@ -3,7 +3,7 @@ CONTENT_ID = IV0000-RIPR00001_00-RIPPERMODS000000
 
 TOOLCHAIN = $(OO_PS4_TOOLCHAIN)
 COMMONFLAGS = -O2 -Wall -std=c11 -fPIC -funwind-tables -D__PS4__
-INCLUDES = -I$(TOOLCHAIN)/include
+INCLUDES = -I$(TOOLCHAIN)/include -I/usr/include -I/usr/include/x86_64-linux-gnu
 
 LIBS = -lSceSystemService -lSceUserService -lSceNet -lSceNetCtl -lSceAppInstUtil -lSceAppMgr -lSceKernel -lSceLibKernel -lSceLncUtil
 
