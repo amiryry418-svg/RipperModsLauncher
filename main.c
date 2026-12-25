@@ -7,10 +7,10 @@
 #include <arpa/inet.h>
 #include <netdb.h>
 
-#include <orbis/libSceLncUtil.h>
-#include <orbis/libSceNet.h>
-#include <orbis/libSceSystemService.h>
-#include <orbis/libSceUserService.h>
+#include <orbis/LncUtil.h>
+#include <orbis/Net.h>
+#include <orbis/SystemService.h>
+#include <orbis/UserService.h>
 
 #define API_HOST "rippermods.ir"
 #define API_PATH "/verify"
