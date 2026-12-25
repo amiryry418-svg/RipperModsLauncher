@@ -6,12 +6,10 @@ LLVM = $(HOME)/llvm18
 
 COMMONFLAGS = -O2 -Wall -std=c11 -fPIC -funwind-tables -D__PS4__
 INCLUDES = -I$(TOOLCHAIN)/include -I/usr/include -I/usr/include/x86_64-linux-gnu
-
-# مسیر کتابخانه‌های PS4 (از OpenOrbis)
 LIBDIR = -L$(TOOLCHAIN)/lib
 
-# کتابخانه‌های سیستمی PS4
-LIBS = -lSceSystemService -lSceUserService -lSceNet -lSceNetCtl -lSceAppInstUtil -lSceAppMgr -lSceKernel -lSceLibKernel -lSceLncUtil
+# فقط کتابخانه‌های پایه‌ای که در OpenOrbis موجودن
+LIBS = -lSceSystemService -lSceUserService -lSceNet -lSceNetCtl -lSceAppInstUtil -lSceKernel -lSceLibKernel
 
 OBJS = main.o
 
