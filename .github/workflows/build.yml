@@ -36,6 +36,19 @@ jobs:
           echo "OO_PS4_TOOLCHAIN=$HOME/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
           echo "PATH=$HOME/llvm18/bin:$HOME/OpenOrbis-PS4-Toolchain/bin/linux:$PATH" >> $GITHUB_ENV
 
+      - name: Show SDK structure
+        run: |
+          echo "=== LIB DIR ==="
+          ls -la $HOME/OpenOrbis-PS4-Toolchain/lib | head -50
+          echo "=== FIND CRTI ==="
+          find $HOME/OpenOrbis-PS4-Toolchain -name "crti.o" 2>/dev/null
+          echo "=== FIND LIBC ==="
+          find $HOME/OpenOrbis-PS4-Toolchain -name "libc.a" 2>/dev/null
+          echo "=== FIND SCE LIBS ==="
+          find $HOME/OpenOrbis-PS4-Toolchain -name "libSce*.a" 2>/dev/null | head -20
+          echo "=== SAMPLES MAKEFILE ==="
+          cat $HOME/OpenOrbis-PS4-Toolchain/samples/hello_world/Makefile 2>/dev/null || echo "no sample"
+
       - name: Build
         run: |
           make
