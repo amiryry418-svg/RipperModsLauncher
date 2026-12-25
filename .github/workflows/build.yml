@@ -1,0 +1,45 @@
+name: Build PS4 Launcher
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld
+
+      - name: Clone OpenOrbis Toolchain
+        run: |
+          git clone --depth 1 https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain.git $HOME/OpenOrbis-PS4-Toolchain
+
+      - name: Download LLVM 18
+        run: |
+          cd $HOME
+          wget -q https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang+llvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz
+          tar -xf clang+llvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz
+          mv clang+llvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04 llvm18
+
+      - name: Set env
+        run: |
+          echo "OO_PS4_TOOLCHAIN=$HOME/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
+          echo "PATH=$HOME/llvm18/bin:$HOME/OpenOrbis-PS4-Toolchain/bin/linux:$PATH" >> $GITHUB_ENV
+
+      - name: Build
+        run: |
+          make
+
+      - name: Upload eboot.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: eboot-bin
+          path: eboot.bin
